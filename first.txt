@@ -1,0 +1,46 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+class Bank_Account{
+    private:
+    string accountHolder;
+    double balance = 0;
+    
+    public:
+    
+    Bank_Account(string name, double money){
+        accountHolder = name;
+        balance = money;
+    }
+    
+    void deposit(double amount){
+        if(amount > 0){
+            balance += amount;
+        }else{
+            cout<<"Wrong input !!" <<endl;
+        }
+        
+    }
+    
+    void withdraw(double amount){
+        if(balance >= amount){
+            balance -=amount;
+        }else{
+            cout<<"Insufficient balance !" <<endl ;
+            }
+    }
+    void display(){
+        cout << fixed << setprecision(2) << endl;
+        cout<<"Account Name :" << accountHolder << endl;
+        cout<<"Balance :"<< balance <<endl ;
+    }
+};
+int main() {
+    Bank_Account myAcc("Aryan", 1000);
+    myAcc.deposit(-5000);
+    myAcc.display();
+
+    return 0;
+}
